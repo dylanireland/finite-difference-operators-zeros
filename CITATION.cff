@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Zeros of finite differences with imaginary step"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Katkova, Tyaglov and Vishnyakova closed a paper on linear finite difference operators with four conjectures on the
+  zeros of the images of polynomials. This repository has a note that decides them, and two programs that check the
+  examples and test the statements. Not peer reviewed. The programs are under the MIT License. The paper and the text
+  are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - zeros of polynomials
+  - finite differences
+  - stable polynomials
+  - self-interlacing polynomials

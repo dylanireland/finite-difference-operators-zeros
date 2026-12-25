@@ -1,0 +1,346 @@
+% Zeros of finite differences with imaginary step. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zeros of finite differences with imaginary step}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.2in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}{Conjecture}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title{Zeros of finite differences with imaginary step}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{30C15, 26C10, 39A70}
+\keywords{finite difference operators, zeros of polynomials, stable polynomials, self-interlacing polynomials, zero strip}
+
+\begin{document}
+
+\begin{abstract}
+For $0\le\theta<\pi$ and real $h\ne0$ let $\Delta f(z)=(e^{i\theta}f(z+ih)-e^{-i\theta}f(z-ih))/(2i)$. Katkova, Tyaglov and
+Vishnyakova studied the zeros of $\Delta p$ for polynomials $p$ and closed with four conjectures. We decide them, as far as they are
+precise. (1) For a stable polynomial $p$ they expected that $\Delta p$ has no nonreal zeros in the closed right half-plane. This is
+false for all $\theta$ and $h$, already in degree $4$. (2) For $p=1+x+\dots+x^n$ they expected that $\Delta p$ is self-interlacing or
+$x$ times a self-interlacing polynomial. For $\theta=0$ this is true for all $n$ if and only if $|h|\ge1$. For every
+$\theta\ne0$ it is false for small $h$. (3) For almost all $p$ the zeros of $\Delta p$ are simple, as they expected, but there are many more exceptions than
+they list. The zeros of $\Delta p$ are simple if those of $p$ lie in a horizontal strip of width at most $|h|$. For $\theta=0$ no
+larger width is enough, whereas $2|h|$ had been expected. (4) For complex $p$ the smallest horizontal strip that contains the zeros
+becomes strictly smaller, unless all zeros lie on one line. But the gain cannot be bounded from below in terms of the strip.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $0\le\theta<\pi$, a real number $h\ne0$ and a polynomial $f$ let
+\[
+  \Delta f(z)=\Delta_{\theta,h}f(z)=\frac{e^{i\theta}f(z+ih)-e^{-i\theta}f(z-ih)}{2i}.
+\]
+This is $\sin\theta\cdot f+h\cos\theta\cdot f'$ plus terms with higher derivatives, so $\Delta$ maps polynomials of degree $n\ge1$ to polynomials of degree $n$ if
+$\theta\ne0$, and of degree $n-1$ if $\theta=0$. It maps real polynomials to real ones, and it commutes with translations. If a
+polynomial has only real zeros, then the zeros of its image are real and simple. For the reality see P\'olya \cite{Po} and
+de Bruijn \cite{Br}. The simplicity is due to Katkova, Tyaglov and Vishnyakova \cite{KTV}, who also studied zeros in strips and
+half-planes and more general operators. Before that, Walker \cite{Wa1,Wa2} studied the location and the distances of the zeros of
+combinations of translates. For example, if $f$ has only real zeros, then so has $f(x+2ic)+2\lambda f(x)+f(x-2ic)$ for all $\lambda$ in an
+interval $[-1,1+\eta]$ with some $\eta>0$ (quoted from the abstract of \cite{Wa2}). The paper \cite{KTV} ends with four conjectures, which
+we quote from the preprint. A polynomial is \emph{stable} if all its zeros have negative real part. A real polynomial $f$ is
+\emph{self-interlacing} if its zeros are real and simple and strictly interlace the zeros of $f(-z)$.
+
+\begin{conjecture}\label{c1}
+If $p$ is stable, then $\Delta p,\Delta^2p,\dots,\Delta^{\deg p-1}p$ have no nonreal zeros in the closed right half-plane.
+\end{conjecture}
+\begin{conjecture}\label{c2}
+For $p(x)=x^n+x^{n-1}+\dots+x+1$ the polynomial $\Delta p$ is self-interlacing, or self-interlacing multiplied by $x$.
+\end{conjecture}
+\begin{conjecture}\label{c3}
+For almost all polynomials $p$ the polynomial $\Delta p$ has only simple zeros. The exceptions are the polynomials
+$q(z)(z+inh)^m(z+i(n+2)h)^k$ with $m,k\ge2$.
+\end{conjecture}
+\begin{conjecture}\label{c4}
+The operator $\Delta$ on $\CC[z]$ is zero strip decreasing.
+\end{conjecture}
+
+The conjectures were based on calculations. The paper does not restrict $\theta$ and $h$ in them. We shall see that
+Conjecture~\ref{c1} is false for all $\theta$ and $h$ (Theorem~\ref{t1}), that Conjecture~\ref{c2} is true for $\theta=0$ and all $n$ if and
+only if $|h|\ge1$ (Theorem~\ref{t2}), that the first sentence of Conjecture~\ref{c3} is right and the second one is not
+(Theorem~\ref{t3}), and that Conjecture~\ref{c4} is true or false, depending on what is meant (Theorem~\ref{t4}). We found no earlier
+work on them. The proofs are short.
+
+Since $\Delta_{\theta,-h}=\Delta_{\pi-\theta,h}$ for $\theta\ne0$ and $\Delta_{0,-h}=-\Delta_{0,h}$, we may assume that $h>0$. The
+following formulas are easy to check:
+\begin{equation}\label{eq:square}
+  \Delta(z^2)=\sin\theta\,(z-h\tan\tfrac\theta2)(z+h\cot\tfrac\theta2)\ \ (\theta\ne0),\qquad
+  \Delta_{0,h}(z^2)=2hz,\qquad\Delta_{0,h}(z^3)=h(3z^2-h^2).
+\end{equation}
+
+\section{Strips}
+
+\begin{theorem}\label{t4}
+Let $p$ be a complex polynomial that is not constant, and let $a$ and $b$ be the smallest and the largest imaginary part of its zeros.
+\begin{enumerate}
+\item[(a)] If $a<b$, then $a<\im w<b$ for every zero $w$ of $\Delta p$. If $a=b$, then $\im w=a$ for every zero $w$ of $\Delta p$.
+\item[(b)] For all $\theta$, $h$ and $\varepsilon>0$ there is a polynomial $p$ of degree $4$ with $a=0$ and $b=1$ such that $\Delta p$
+has a zero with imaginary part less than $\varepsilon$ and a zero with imaginary part greater than $1-\varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\Delta p(w)=0$. Then $|p(w+ih)|=|p(w-ih)|$. For every zero $z$ of $p$ we have
+\begin{equation}\label{eq:four}
+  |w+ih-z|^2-|w-ih-z|^2=4h\,\im(w-z).
+\end{equation}
+Suppose that $\im w\ge b$. Then no factor of $|p(w+ih)|$ is smaller than the corresponding factor of $|p(w-ih)|$, and all factors
+of $|p(w+ih)|$ are positive. Since the products are equal, all the factors are equal, and by \eqref{eq:four} all zeros of $p$ have
+the imaginary part $\im w$. This means that $a=b=\im w$. The case $\im w\le a$ is the same with the signs changed.
+
+(b) Let $p(z)=z^2(z-i-R)^2$ with real $R$. For $R\to\infty$ the polynomials $R^{-2}p(z)$ converge to $z^2$, and
+$R^{-2}p(z+i+R)$ converges to $z^2$ as well, uniformly on compact sets. By \eqref{eq:square}, $\Delta(z^2)$ has a real zero. By
+Hurwitz's theorem $\Delta p$ has a zero near this real zero, and another one near the point that we get from it if we add $i+R$.
+\end{proof}
+
+In the sense of (a) the operator is strip decreasing: the smallest closed horizontal strip that contains the zeros becomes strictly
+smaller, unless its width is $0$. This is what the calculations in \cite{KTV} showed. The term itself comes from Cardon \cite{Ca}, whom \cite{KTV} cite for the case of
+real polynomials. There it means that for every $r>0$ there is an $r_1<r$ such that $|\im z|\le r$ for all zeros of $p$ implies
+$|\im w|\le r_1$ for all zeros of $\Delta p$. For real $p$ this is true with $r_1^2=\max(r^2-h^2,0)$, as de Bruijn \cite{Br} proved.
+In this sense Conjecture~\ref{c4} is false: for $p(z)=(z-ir)^2$ all zeros of $\Delta p$ have the imaginary part $r$ by (a), and by (b) it does not help to exclude
+polynomials with all zeros on a line.
+
+\section{Simple zeros}
+
+\begin{theorem}\label{t3}
+Let $p$ be a complex polynomial that is not constant.
+\begin{enumerate}
+\item[(a)] If the zeros of $p$ lie in a closed horizontal strip of width at most $h$, then all zeros of $\Delta p$ are simple.
+\item[(b)] Let $\theta=0$. For every $\varepsilon>0$ there is a polynomial $p$ with zeros in a horizontal strip of width less than
+$(1+\varepsilon)h$ such that $\Delta p$ has a multiple zero. For $p(z)=(z-\frac{2ih}{\sqrt3})(z+\frac{ih}{\sqrt3})^2$ the width is $\sqrt3\,h$,
+and $\Delta p=3hz^2$.
+\item[(c)] Let $n\ge2$ if $\theta\ne0$, and $n\ge3$ if $\theta=0$. The polynomials of degree $n$ for which $\Delta p$ has a multiple zero
+form a hypersurface in the space of coefficients.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\Delta p(w)=0$. By Theorem~\ref{t4}(a) we have $|\im(w-z)|<h$ for every zero $z$ of $p$. So $w\pm ih$ are not zeros of $p$. Let
+$\kappa=e^{i\theta}p(w+ih)=e^{-i\theta}p(w-ih)\ne0$. Then
+\[
+  2i\,(\Delta p)'(w)=\kappa\,\Bigl(\frac{p'(w+ih)}{p(w+ih)}-\frac{p'(w-ih)}{p(w-ih)}\Bigr)
+  =\kappa\sum_z\Bigl(\frac1{w-z+ih}-\frac1{w-z-ih}\Bigr),
+\]
+where $z$ runs through the zeros of $p$ with their multiplicities. The numbers $w-z+ih$ have positive and the numbers $w-z-ih$ negative imaginary part. So every summand has negative
+imaginary part, and $(\Delta p)'(w)\ne0$.
+
+(b) The example is $z^3+h^2z$ plus a constant, so $\Delta p=h(3z^2-h^2)+h^3$ by \eqref{eq:square}. For the general statement we may
+assume that $h=1$, because $\Delta_{0,h}$ applied to $p(z/h)$ is $(\Delta_{0,1}p)(z/h)$. Let $k\ge2$ be even. We look for $\alpha\in(0,1)$ such that
+\begin{equation}\label{eq:alpha}
+  \log\frac{1+\alpha}{1-\alpha}=\frac1k\log\frac{b+1}{b-1},\qquad\text{where }b=\Bigl(1+\frac{1-\alpha^2}k\Bigr)^{1/2}.
+\end{equation}
+For $\alpha\to0$ the left side tends to $0$ and the right side does not. For $\alpha\to1$ we have $b-1\sim(1-\alpha)/k$, so the left side is $\log\frac1{1-\alpha}+O(1)$ and the
+right side is $\frac1k\log\frac1{1-\alpha}+O(1)$. Hence there is a solution. Let $p(z)=(z-ib)(z+i\alpha)^k$. Then
+\[
+  \frac{p(i)}{p(-i)}=\frac{b-1}{b+1}\Bigl(\frac{1+\alpha}{1-\alpha}\Bigr)^k=1,\qquad
+  \frac{p'(i)}{p(i)}-\frac{p'(-i)}{p(-i)}=-i\Bigl(\frac2{1-b^2}+\frac{2k}{1-\alpha^2}\Bigr)=0 .
+\]
+So $p(i)=p(-i)$ and $p'(i)=p'(-i)$, and $\Delta p$ has a multiple zero at $0$. The zeros of $p$ lie in a strip of width $b+\alpha$. For $k\to\infty$ we have
+$b\to1$. Moreover, $\frac{b+1}{b-1}=\frac{(b+1)^2}{b^2-1}<\frac{6k}{1-\alpha^2}$ and
+$\frac1{1-\alpha^2}\le\frac{1+\alpha}{1-\alpha}$. So \eqref{eq:alpha} gives $(1-\frac1k)\log\frac{1+\alpha}{1-\alpha}\le\frac1k\log(6k)$, and
+$\alpha\to0$. For $k=2$ the solution is $\alpha=\frac1{\sqrt3}$, $b=\frac2{\sqrt3}$, the example above.
+
+(c) The image of $p$ has degree $n'=n$ for $\theta\ne0$ and $n'=n-1$ for $\theta=0$, and $n'\ge2$. The linear map $\Delta$ from the polynomials of degree at most $n$ to
+those of degree at most $n'$ is surjective. The discriminant is a non-constant polynomial in the coefficients of the image, and therefore also in the
+coefficients of $p$.
+\end{proof}
+
+A hypersurface has measure $0$, so the first sentence of Conjecture~\ref{c3} is right. The exceptions in the second sentence have two multiple zeros at
+a given distance, so they form a set of smaller dimension. Simple exceptions without any multiple zero are $p(z)=z^3+h^2z+c$ for $\theta=0$, with
+$\Delta p=3hz^2$ and any $c$ with $4h^6+27c^2\ne0$, and $p(z)=z^2+h^2/\sin^2\theta$ for $\theta\ne0$. In \cite{KTV} the simplicity is
+proved for strips of width at most $\frac h2$, for a larger class of operators, and it is supposed that a width less than $2h$ is enough. By (b)
+this is not so.
+
+If the zeros are symmetric about a line, the width $2h$ can be enough. Lagarias \cite[Theorem 2.1]{La} proved this for the Riemann
+$\xi$-function, whose zeros lie in a strip of width $1$ and are symmetric about its middle line: for every $\theta$ and every step of size at
+least $\frac12$ all zeros of the difference lie on this line and are simple. According to the introduction there, de Branges knew this in the
+late 1980s. In (a) no symmetry is assumed.
+
+\section{Stable polynomials}
+
+\begin{theorem}\label{t1}
+For all $\theta$ and $h$ there is a stable real polynomial $p$ of degree $4$ such that $\Delta p$ has a nonreal zero with positive real part.
+\end{theorem}
+
+\begin{proof}
+Let $\theta=0$. Since $\Delta_{0,h}$ applied to $p(z/h)$ is $(\Delta_{0,1}p)(z/h)$, we may assume that $h=1$. Let
+\[
+  p(z)=10z^4+10z^3+20z^2+19z+1,\qquad\Delta p(z)=40z^3+30z^2+9 .
+\]
+The polynomial $p$ is stable by the criterion of Routh and Hurwitz, because its coefficients are positive and $(10\cdot20-10\cdot19)\cdot19=190>10^2\cdot1$.
+The derivative of $\Delta p$ is $60z(2z+1)$. So on the real line $\Delta p$ increases up to $-\frac12$, and to the right of this point its smallest value is
+$\Delta p(0)=9$. Hence there is exactly one real zero $r$, and $r<-\frac34$ because $\Delta p(-\frac34)=9>0$. The sum of the three zeros
+is $-\frac34$. So the two nonreal zeros have the real part $\frac12(-\frac34-r)>0$.
+
+Let $0<\theta<\pi$, $\alpha=\frac h2\tan\frac\theta2>0$ and $p_y(z)=((z+\alpha)^2+y^2)^2$ with $y>0$. The zeros $-\alpha\pm iy$ of $p_y$ have negative real part.
+Now $p_y(w-\alpha+iy)=(w^2+2iyw)^2$, and after division by $-4y^2$ this converges to $w^2$ for $y\to\infty$, uniformly on compact sets. By \eqref{eq:square}
+and Hurwitz's theorem $\Delta p_y$ has a zero $w_y-\alpha+iy$ with $w_y\to h\tan\frac\theta2$. Its real part tends to
+$\frac h2\tan\frac\theta2>0$, and its imaginary part tends to $\infty$.
+\end{proof}
+
+For $\theta=0$ the degree $4$ is the smallest possible one: the image of a polynomial of degree $2$ has one zero, and
+$\Delta(z^3+c_2z^2+c_1z+c_0)=h(3z^2+2c_2z+c_1-h^2)$ can have nonreal zeros only with the real part $-\frac{c_2}3<0$.
+
+\section{Geometric sums}
+
+In this section $p(x)=1+x+\dots+x^n$ with $n\ge2$.
+
+\begin{theorem}\label{t2}
+Let $\theta=0$. If $h>1$, or if $h=1$ and $n\equiv1,2\pmod4$, then $\Delta p$ is self-interlacing. If $h=1$ and $n\equiv0,3\pmod4$, then
+$\Delta p$ is $x$ times a self-interlacing polynomial. If $0<h<1$ and $n\equiv0,3\pmod4$, then $\Delta p$ is neither of the two.
+\end{theorem}
+
+Let $q=\Delta p$ and $h\ge1$. For real $a,b$, not both $0$, let $r(x)=a\,p(x)-b\,p(-x)$. The coefficients of $x$ and $x^2$ in $r$ are $a+b$ and $a-b$,
+so $r$ is not constant. For real $x$ we have $q(x)=\im p(x+ih)$ and $q(-x)=\im p(-x+ih)=-\im p(-x-ih)$. Hence
+\begin{equation}\label{eq:pencil}
+  a\,q(x)+b\,q(-x)=\im r(x+ih)=\Delta r(x).
+\end{equation}
+
+\begin{lemma}\label{l:circle}
+Every nonreal zero of $r$ is simple and has modulus $1$.
+\end{lemma}
+
+\begin{proof}
+From $p(x)=\frac{x^{n+1}-1}{x-1}$ we get, with $A=a-b$ and $B=a+b$,
+\[
+  (x^2-1)\,r(x)=\begin{cases}(x^{n+1}-1)(Bx+A)&\text{if $n$ is odd,}\\ A(x^{n+2}-1)+B(x^{n+1}-x)&\text{if $n$ is even.}\end{cases}
+\]
+For odd $n$, and for even $n$ if $A=0$ or $B=0$, the claim is clear. Let $n=2m$ and $A,B\ne0$, and let $s(x)$ be the polynomial in the second line. It has
+degree $2m+2$ and the zeros $\pm1$, and for real $v$
+\[
+  s(e^{iv})=2i\,e^{i(m+1)v}\sigma(v),\qquad\sigma(v)=A\sin((m+1)v)+B\sin(mv).
+\]
+At $v_k=\frac{k\pi}{m+1}$, $1\le k\le m$, we have $\sigma(v_k)=(-1)^{k+1}B\sin v_k$. So $\sigma$ has an odd number of zeros in each of the $m-1$ intervals
+$(v_k,v_{k+1})$, counted with multiplicity. This gives at least $2(m-1)$ nonreal zeros of $s$ of modulus $1$. Together with $\pm1$ there are $2m$ zeros of modulus $1$, and
+two zeros are left. Since $s$ is real and $x^{2m+2}s(1/x)=-s(x)$, a nonreal zero $z$ with $|z|\ne1$ would come with the three other zeros
+$\bar z$, $1/z$ and $1/\bar z$. This is impossible. If $\sigma$ had a multiple zero in $(0,\pi)$, it would have at least $m+1$ zeros there: at least three in the
+interval $(v_k,v_{k+1})$ that contains the multiple zero and at least one in each of the $m-2$ others, or at least two outside of all of them and at least $m-1$ inside. Then $s$ would have at
+least $2m+4$ zeros.
+\end{proof}
+
+\begin{lemma}\label{l:real}
+All zeros of $\Delta r$ are real. They are simple, except that $0$ can be a double zero if $h=1$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:circle} all zeros $z$ of $r$ satisfy $|\im z|\le1\le h$. Let $w=u+iv$ with $v>0$. For a real zero $z$ we have $|w+ih-z|>|w-ih-z|$ by
+\eqref{eq:four}. For a pair $c\pm id$ of nonreal zeros let $g(y)=|u+iy-c-id|^2\,|u+iy-c+id|^2$ and $U=(u-c)^2$. Then
+$g(y)=U^2+2U(y^2+d^2)+(y^2-d^2)^2$ and
+\[
+  g(v+h)-g(v-h)=8vh\,(U+v^2+h^2-d^2)>0.
+\]
+So $|r(w+ih)|>|r(w-ih)|$ and $\Delta r(w)\ne0$. Since $\Delta r$ is real, all its zeros are real.
+
+Let $x_0$ be a real zero of $\Delta r$, and suppose first that $r(x_0+ih)\ne0$. Near $x_0$ write $r(x+ih)=R(x)e^{iy(x)}$ with $R>0$ and smooth $y$. Then
+$\Delta r=R\sin y$, and
+\[
+  y'(x)=\im\frac{r'(x+ih)}{r(x+ih)}=-\sum_z\frac{h-\im z}{|x+ih-z|^2}<0,
+\]
+because no summand is negative and those with $\im z\le0$ are positive. So $x_0$ is a simple zero. If $r(x_0+ih)=0$, then $h=1$, $x_0=0$, and
+$i$ is a simple zero of $r$ by Lemma~\ref{l:circle}. Then $r(x+i)=x\,r_1(x)$ with $r_1(0)\ne0$, and the same argument for $r_1$ shows that $\im r_1$ has at most a simple
+zero at $0$. So $\Delta r=x\im r_1$ has at most a double zero there.
+\end{proof}
+
+\begin{lemma}\label{l:obr}
+Let $Q$ be a real polynomial of degree at least $1$ such that for all real $a,b$, not both $0$, the polynomial $aQ(x)+bQ(-x)$ is not identically $0$ and has only real and
+simple zeros. Then $Q$ is self-interlacing.
+\end{lemma}
+
+\begin{proof}
+This is Obreschkoff's argument. If $Q(x)$ and $Q(-x)$ had a common zero $x_0$, we could choose $a$ and $b$ such that $aQ(x)+bQ(-x)$ has the derivative $0$ at $x_0$, a
+contradiction. Let $x_1<x_2$ be two neighboring zeros of $Q(x)$. If $Q(-x)$ had no zero between them, the function $Q(x)/Q(-x)$ would be smooth on $[x_1,x_2]$ and $0$ at
+both ends. It would have a critical point $x_3$ in between, with a value $t$, and $Q(x)-tQ(-x)$ would have a multiple zero at $x_3$. So there is a zero of $Q(-x)$ between
+$x_1$ and $x_2$, and by symmetry there is a zero of $Q(x)$ between any two neighboring zeros of $Q(-x)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t2}]
+Let $J=\lfloor\frac{n-1}2\rfloor$. Then
+\[
+  q(0)=\im p(ih)=h\sum_{j=0}^J(-h^2)^j=h\,\frac{1-(-h^2)^{J+1}}{1+h^2}.
+\]
+This is $0$ if and only if $h=1$ and $J$ is odd, that is, $n\equiv0,3\pmod4$.
+
+Let $h\ge1$ and $q(0)\ne0$. By \eqref{eq:pencil} and Lemma~\ref{l:real} the polynomials $a\,q(x)+b\,q(-x)$ have only real zeros, and only $0$ could be a multiple zero, of order $2$. At
+$0$ the value is $(a+b)q(0)$. It is $0$ only for $b=-a$, and then the polynomial is odd and its zero at $0$ has odd order. So this zero is simple, and $q$ is
+self-interlacing by Lemma~\ref{l:obr}.
+
+Let $h=1$ and $q(0)=0$. Then $n\ge3$ and $q=x\,q_1$ with a polynomial $q_1$ of degree $n-2$, and $a\,q(x)+b\,q(-x)=x\,(a\,q_1(x)-b\,q_1(-x))$. By Lemma~\ref{l:real} the second factor has only
+real and simple zeros. So $q_1$ is self-interlacing.
+
+Let $0<h<1$ and $n\equiv0,3\pmod4$, so $J$ is odd and $q(0)>0$. Suppose that $q$ is self-interlacing. Then the absolute values of its zeros are different. We order the zeros by decreasing absolute value. The signs alternate:
+if two neighbors in this order had the same sign, there would be a zero $-z$ of $q(-x)$ between them, and $z$ would come between them in the order. So the sum of the zeros has the sign of the first one. It is $-\frac{n-1}n<0$, because the leading coefficients of $q$ are
+$nh$ and $(n-1)h$. So the first zero is negative, and $\lfloor\frac{n-1}2\rfloor=J$ zeros are positive. Hence $q(0)$ has the sign $(-1)^J=-1$, a contradiction. As
+$q(0)\ne0$, it is not $x$ times a polynomial either.
+\end{proof}
+
+For $\theta\ne0$ and $h\to0$ the polynomials $\Delta p$ converge to $\sin\theta\cdot p$, which has nonreal zeros. So Conjecture~\ref{c2} is false for small $h$, and no
+lower bound for $h$ helps for all $\theta$ at once: for $n=2$ and $\cot\theta=h$ we have $\Delta p=\sin\theta\,(x^2+(1+2h^2)x+1)$, whose zeros are nonreal or both negative. On the other hand, for fixed $n$ and
+$\theta\ne0,\frac\pi2$ the conjecture is true for all large $h$. Indeed, $h^{-n}(\Delta_{\theta,h}p)(hx)$ converges to $\Delta_{\theta,1}(x^n)$, which has the zeros $\cot\frac{k\pi-\theta}n$, $1\le k\le n$, and
+these strictly interlace the numbers $-\cot\frac{k\pi-\theta}n$.
+
+\section{Programs}
+
+Two programs without shared code accompany this paper. They are written in Python, need no other packages, and run for a few seconds. The program \file{verify.py} computes with fractions. It checks the examples, tests
+Theorem~\ref{t2} for $2\le n\le16$ and ten values of $h$ with Sturm chains, and counts the zeros of $\Delta p$ in the right half-plane for the polynomials in the proof of Theorem~\ref{t1}. The program \file{second\_check.py} computes
+zeros in floating point and tests Theorems~\ref{t4} and~\ref{t3} on random complex polynomials, the construction in the proof of Theorem~\ref{t3}(b), and Lemmas~\ref{l:circle} and~\ref{l:real}.
+
+\section{Open questions}
+
+Let $\theta\ne0$. What is the largest number $W$ such that the zeros of $\Delta p$ are simple whenever those of $p$ lie in a horizontal strip of width less than $W$? By Theorem~\ref{t3} it is at least $h$, and for
+$\theta=0$ it is $h$. For which $h<1$ is the statement of Conjecture~\ref{c2} true if $\theta=0$ and $n\equiv1,2\pmod4$? For $5\le n\le14$ it is true for $h=0.99$ and false for $h=0.8$.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Br}
+N. G. de Bruijn, The roots of trigonometric integrals, \emph{Duke Math. J.} \textbf{17} (1950), 197-226.
+\href{https://doi.org/10.1215/S0012-7094-50-01720-0}{doi:10.1215/S0012-7094-50-01720-0}.
+
+\bibitem{Ca}
+D. A. Cardon, Complex zero strip decreasing operators, \emph{J. Math. Anal. Appl.} \textbf{426} (2015), 406-422.
+\href{https://doi.org/10.1016/j.jmaa.2015.01.026}{doi:10.1016/j.jmaa.2015.01.026}, corrected version \href{https://arxiv.org/abs/1401.0237v3}{arXiv:1401.0237v3}.
+
+\bibitem{KTV}
+O. Katkova, M. Tyaglov, and A. Vishnyakova, Hermite-Poulain theorems for linear finite difference operators, \emph{Constr. Approx.} \textbf{52} (2020), 357-393.
+\href{https://doi.org/10.1007/s00365-020-09507-0}{doi:10.1007/s00365-020-09507-0}, preprint \href{https://arxiv.org/abs/1901.06398v1}{arXiv:1901.06398v1}.
+
+\bibitem{La}
+J. C. Lagarias, Zero spacing distributions for differenced $L$-functions, \emph{Acta Arith.} \textbf{120} (2005), 159-184.
+\href{https://arxiv.org/abs/math/0601653}{arXiv:math/0601653}.
+
+\bibitem{Po}
+G. P\'olya, Bemerkung \"uber die Integraldarstellung der Riemannschen $\xi$-Funktion, \emph{Acta Math.} \textbf{48} (1926), 305-317.
+\href{https://doi.org/10.1007/BF02565336}{doi:10.1007/BF02565336}.
+
+\bibitem{Wa1}
+P. Walker, Separation of zeros of translates of polynomials and entire functions, \emph{J. Math. Anal. Appl.} \textbf{206} (1997), 270-279.
+\href{https://doi.org/10.1006/jmaa.1997.5232}{doi:10.1006/jmaa.1997.5232}.
+
+\bibitem{Wa2}
+P. Walker, The zeros of linear combinations of translates of polynomials, \emph{J. Aust. Math. Soc.} \textbf{72} (2002), 109-117.
+\href{https://doi.org/10.1017/S1446788700003621}{doi:10.1017/S1446788700003621}.
+
+\end{thebibliography}
+
+\end{document}
