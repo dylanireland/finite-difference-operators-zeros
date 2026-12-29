@@ -41,8 +41,8 @@ For T = 0 no larger width is enough. The authors had supposed that 2h is enough.
 
 Both need Python 3.8 or later and no other packages, and take a second or two. The last line has to be CONFIRMED. The
 first program computes with fractions. It checks the examples and the second line of the table for n up to 16. The
-second one shares no code with it, computes zeros numerically and tests the statements on random polynomials. Both
-programs run on GitHub after every change. The proofs do not use them.
+second one shares no code with it, computes zeros numerically and tests the statements on random polynomials.
+The proofs do not use them.
 
 ## Earlier work
 
