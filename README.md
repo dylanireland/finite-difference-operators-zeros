@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.11725](https://hexagonmath.org/2612.11725).
 
 O. Katkova, M. Tyaglov and A. Vishnyakova closed a paper on finite differences with four conjectures [1]. The note in
 this repository, [paper.tex](paper.tex), decides them, as far as they are precise.
