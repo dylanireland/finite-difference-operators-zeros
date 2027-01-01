@@ -53,7 +53,7 @@ version was not available to me.
 
 For one function with zeros that are symmetric about a line, the xi-function of Riemann, J. C. Lagarias [3] proved in 2005
 that all zeros of the difference are on this line and simple if the strip has a width of at most 2h. L. de Branges knew
-this before. The theorem on strips of width h in the note does not assume that the zeros are symmetric.
+this before. The statement above on strips of width h, which is from [1], does not assume that the zeros are symmetric.
 
 How the work was made is stated in the Acknowledgments of the paper.
 
