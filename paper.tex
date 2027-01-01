@@ -36,7 +36,7 @@ precise. (1) For a stable polynomial $p$ they expected that $\Delta p$ has no no
 false for all $\theta$ and $h$, already in degree $4$. (2) For $p=1+x+\dots+x^n$ they expected that $\Delta p$ is self-interlacing or
 $x$ times a self-interlacing polynomial. For $\theta=0$ this is true for all $n$ if and only if $|h|\ge1$. For every
 $\theta\ne0$ it is false for small $h$. (3) For almost all $p$ the zeros of $\Delta p$ are simple, as they expected, but there are many more exceptions than
-they list. The zeros of $\Delta p$ are simple if those of $p$ lie in a horizontal strip of width at most $|h|$. For $\theta=0$ no
+they list. By an argument of the three authors the zeros of $\Delta p$ are simple if those of $p$ lie in a horizontal strip of width at most $|h|$. For $\theta=0$ no
 larger width is enough, whereas $2|h|$ had been expected. (4) For complex $p$ the smallest horizontal strip that contains the zeros
 becomes strictly smaller, unless all zeros lie on one line. But the gain cannot be bounded from below in terms of the strip.
 \end{abstract}
@@ -165,9 +165,11 @@ coefficients of $p$.
 
 A hypersurface has measure $0$, so the first sentence of Conjecture~\ref{c3} is right. The exceptions in the second sentence have two multiple zeros at
 a given distance, so they form a set of smaller dimension. Simple exceptions without any multiple zero are $p(z)=z^3+h^2z+c$ for $\theta=0$, with
-$\Delta p=3hz^2$ and any $c$ with $4h^6+27c^2\ne0$, and $p(z)=z^2+h^2/\sin^2\theta$ for $\theta\ne0$. In \cite{KTV} the simplicity is
-proved for strips of width at most $\frac h2$, for a larger class of operators, and it is supposed that a width less than $2h$ is enough. By (b)
-this is not so.
+$\Delta p=3hz^2$ and any $c$ with $4h^6+27c^2\ne0$, and $p(z)=z^2+h^2/\sin^2\theta$ for $\theta\ne0$.
+
+Part (a) is contained in \cite{KTV}. The proof of the theorem on strips there shows that the zeros of $p(z-i\beta)-e^{i\theta}p(z)$ with $\beta>0$
+are simple if those of $p$ lie in a strip of width at most $\frac\beta2$, and $\beta=2h$ gives (a). The theorem itself is stated with the width
+$\frac h2$, for a larger class of operators, and it is supposed that a width less than $2h$ is enough. By (b) this is not so.
 
 If the zeros are symmetric about a line, the width $2h$ can be enough. Lagarias \cite[Theorem 2.1]{La} proved this for the Riemann
 $\xi$-function, whose zeros lie in a strip of width $1$ and are symmetric about its middle line: for every $\theta$ and every step of size at
@@ -196,8 +198,11 @@ and Hurwitz's theorem $\Delta p_y$ has a zero $w_y-\alpha+iy$ with $w_y\to h\tan
 $\frac h2\tan\frac\theta2>0$, and its imaginary part tends to $\infty$.
 \end{proof}
 
-For $\theta=0$ the degree $4$ is the smallest possible one: the image of a polynomial of degree $2$ has one zero, and
-$\Delta(z^3+c_2z^2+c_1z+c_0)=h(3z^2+2c_2z+c_1-h^2)$ can have nonreal zeros only with the real part $-\frac{c_2}3<0$.
+For $\theta=0$ and real polynomials the degree $4$ is the smallest possible one: the image of a polynomial of degree $2$ has one zero, and
+$\Delta(z^3+c_2z^2+c_1z+c_0)=h(3z^2+2c_2z+c_1-h^2)$ with real $c_2$ and $c_1$ can have nonreal zeros only with the real part $-\frac{c_2}3<0$.
+For complex polynomials degree $3$ is enough. For small $\varepsilon>0$ the zeros of
+$p(z)=(z+\varepsilon)(z+\varepsilon-\frac{ih}2)(z+\varepsilon-ih)$ have negative real part, and $\Delta p$ has the zeros
+$-\varepsilon\pm\frac h2+\frac{ih}2$.
 
 \section{Geometric sums}
 
@@ -338,7 +343,7 @@ P. Walker, Separation of zeros of translates of polynomials and entire functions
 \href{https://doi.org/10.1006/jmaa.1997.5232}{doi:10.1006/jmaa.1997.5232}.
 
 \bibitem{Wa2}
-P. Walker, The zeros of linear combinations of translates of polynomials, \emph{J. Aust. Math. Soc.} \textbf{72} (2002), 109-117.
+P. Walker, The zeros of linear combinations of translates of polynomials, \emph{J. Aust. Math. Soc.} \textbf{72} (2002), 109-118.
 \href{https://doi.org/10.1017/S1446788700003621}{doi:10.1017/S1446788700003621}.
 
 \end{thebibliography}

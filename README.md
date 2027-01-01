@@ -31,8 +31,8 @@ An example for the first line, which one can check by hand, is p(z) = 10z^4 + 10
 h = 1. All its zeros have a negative real part, and D p(z) = 40z^3 + 30z^2 + 9 has two zeros near 0.12 + 0.46i and
 0.12 - 0.46i.
 
-The note also shows that the zeros of D p are simple if those of p lie in a horizontal strip whose width is at most h.
-For T = 0 no larger width is enough. The authors had supposed that 2h is enough.
+It is known from [1] that the zeros of D p are simple if those of p lie in a horizontal strip whose width is at most h.
+The note shows that for T = 0 no larger width is enough. The authors had supposed that 2h is enough.
 
 ## Check it
 
